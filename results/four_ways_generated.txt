@@ -1,7 +1,7 @@
 # n;k;representations;source -- coprime four-ways generated on bowtie curves (F91, F94). k = 4: counted exactly
 # (count5/count_multi.py: n <= 150 digits 11 Nov 2026, 151-300 digits count5_v2 pass 1 on 7of9 18 Nov 2026 and
 # pass 2 20-21 Nov 2026, count5/v2/; the 49 pass-1 leftovers with 30-36 split primes by count5/sixway/sixway.py).
-# k = >=4: listed representations verified, not yet counted: the 901 of 301-320 digits. The 34 pass-2 leftovers were
+# k = >=4: listed representations verified, not yet counted: the 901 of more than 300 digits (88 of 301-320, 813 of 321-2,095; all F91). The 34 pass-2 leftovers were
 # counted after factoring with PARI (21 Nov) and CADO-NFS (5 Dec) + count5/sixway/sixway.py (count5/leftovers/, F95-F96).
 # Totals (5 Dec 2026): 4477 numbers, 3576 exact (all exactly 4), 901 uncounted.
 # Not in a047697_catalogue.txt.

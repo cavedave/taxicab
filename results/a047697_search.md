@@ -107,7 +107,7 @@ line in the directions searched so far.
 | range of n | hardware | raw pairs | coprime pairs | time | raw pairs/s |
 | --- | --- | ---: | ---: | ---: | ---: |
 | 0 – 2.5 × 10¹⁷ (validation) | 7of9 CPU, Threadripper 3970X, 64 threads | 5.25 × 10¹¹ (est.) | 319,497,814,847 | 2,550 s | ≈ 2 × 10⁸ |
-| 0 – 10¹⁹ | 7of9 CPU, Threadripper 3970X, 64 threads | *see cab2.log* | *see cab2.log* | ≈ 8 h | ≈ 2 × 10⁸ |
+| 0 – 10¹⁹ | 7of9 CPU, Threadripper 3970X, 64 threads | ≈ 6.1 × 10¹² (est.) | 3,737,735,936,038 | 32,987 s | ≈ 1.9 × 10⁸ |
 | 10¹⁹ – 10²⁰ | 1 × RTX 5090 (vast.ai) | 22,390,033,902,596 | 13,612,807,252,351 | 6,385 s | 3.51 × 10⁹ |
 | 10²⁰ – 10²¹ | 1 × RTX 5090 (vast.ai) | 103,933,863,545,587 | 63,188,318,807,907 | 24,632 s | 4.22 × 10⁹ |
 | 10²¹ – 10²² | 4 × RTX 5090 (vast.ai) | 482,445,237,654,261 | 293,304,518,606,519 | 24,825 s (wall) | 1.94 × 10¹⁰ (4 GPUs) |
@@ -120,6 +120,25 @@ line in the directions searched so far.
 
 The work grows as B^(2/3), so each power of ten costs 10^(2/3) ≈ 4.64 times the one before. The measured raw
 pair counts follow that: 1.04 × 10¹⁴ / 2.24 × 10¹³ = 4.64, and 4.82 × 10¹⁴ / 1.04 × 10¹⁴ = 4.64.
+
+The CPU run (`cab2.log`, 15–16 October 2026) counts only coprime pairs; its raw count is that divided by 0.608.
+It agrees with the same scaling: the GPU's 1.361 × 10¹³ coprime pairs for 10¹⁹ – 10²⁰ divided by 10^(2/3) − 1 = 3.64
+predicts 3.74 × 10¹² for 0 – 10¹⁹, and the CPU counted 3.738 × 10¹². It found exactly the two known five-ways.
+
+### Which code ran which range
+
+No run recorded a hash of its code at the time. The versions below are fixed by file hashes and dates on the
+machines (checked 5 December 2026) and by each log's speed and output format. The source files in git have not
+changed since 20 October 2026.
+
+| range | code (md5 of the source) | evidence |
+| --- | --- | --- |
+| 0 – 10¹⁹ (CPU) | `cabtaxi.cpp` (5b075b26…) | on 7of9 the source is dated 15 Oct 18:04, its binary 18:05, `cab2.log` ends 16 Oct 03:18 after 32,987 s; `cabtaxi_v3.cpp` (16 Oct 12:31) came after the run |
+| 10¹⁹ – 10²² (5090s, kmin 5) | `cabtaxi_gpu_v1.cu` (1a29b6f3…) | frozen as the version of these runs (`experiments/cabtaxi_gpu_speedup_plan.md`); speed and log format match v1 |
+| 10²² – 2.5 × 10²³ (5090s) | `cabtaxi_gpu.cu` v3 (26ecf98f…) | 1.33 × 10¹⁰ raw pairs/s per card and the v2/v3 "time split" lines; v3 validated on 19 Oct (`a047697/validate_v3/`) |
+| k = 4 runs on 7of9's 2080 Tis: 0 – 10²¹, 10²¹ – 10²², 10²² – 10²³ | `cabtaxi_gpu.cu` v3 (26ecf98f…) | the only GPU source on 7of9 (`~/taxi/code/`, `~/taxi/n1/code/`, dated 27 Oct 12:50); both binaries built after it (27 Oct 18:12, 28 Oct 16:44) and identical (md5 4b601926…) |
+
+`cabtaxi_gpu_v2.cu` never ran a production range.
 
 ### The 4 × RTX 5090 run (10²¹ – 10²²)
 
@@ -305,4 +324,4 @@ genuine solution.
 | `a047697/` | logs and result files of the GPU runs |
 | `experiments/mining/linesearch_4x5090/` | line-search results (n with ≥ 4 representations) from the rental's CPUs |
 
-Search cost: about 140 GPU-hours on RTX 5090s (9 for 10¹⁹–10²¹, 26 for 10²¹–10²², 13.9 for 10²²–3 × 10²², 36.9 for 3 × 10²²–10²³, 54.2 for 10²³–2.5 × 10²³), plus about 9 CPU-hours on 7of9.
+Search cost: about 140 GPU-hours on RTX 5090s (9 for 10¹⁹–10²¹, 26 for 10²¹–10²², 13.9 for 10²²–3 × 10²², 36.9 for 3 × 10²²–10²³, 54.2 for 10²³–2.5 × 10²³), plus 9.2 hours on 7of9's 64 CPU threads (0 – 10¹⁹).

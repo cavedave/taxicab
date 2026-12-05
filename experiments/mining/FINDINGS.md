@@ -2981,3 +2981,10 @@ from the generator. 7,648 numbers up to 320 digits, 234,288 chords, 21,632 lines
 - Re-checked 5 Dec (main session): all 17 CADO factorisations (products equal, every factor `isprime`) and a rerun of
   sixway.py on the 45 (output identical to `sixway_all.out`). Both lists now marked: five_ways_all 3,171 exact,
   four_ways_generated 3,576 exact + 901 uncounted.
+- **Correction (5 Dec):** the 901 uncounted four-ways are not all 301-320 digits, as F95-F96 say: 88 have 301-320
+  digits and 813 have 321-2,095 (all from F91). The four_ways_generated.txt header is corrected.
+- **Overlap check (5 Dec), catalogue vs the generated lists:** five_ways_all and four_ways_generated share no n. 199 of
+  the 3,171 five-ways are in the catalogue (all 199 catalogue five-ways; 12 of them <= 2.5e23), with identical k and
+  representation sets; no four_ways_generated number is in the catalogue (all are > 2.5e23 by far). No generated number
+  <= 2.5e23 is missing from the catalogue. Union of the three: 30,130 numbers = 26,058 exactly 4 (22,482 catalogue +
+  3,576 generated) + 3,171 exactly 5 + 901 >= 4 uncounted.
