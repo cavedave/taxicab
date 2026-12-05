@@ -2965,3 +2965,19 @@ from the generator. 7,648 numbers up to 320 digits, 234,288 chords, 21,632 lines
   - **Lesson for the "polynomial family" idea:** useful families must have n factoring into many polynomial
     pieces, so that every member is automatically divisor-rich.
 
+
+## F96 (5 December 2026): the last leftovers -- all 3,171 bowtie five-ways exactly 5
+
+- The 17 hard composites of `count5/leftovers/hard.txt` (88-100 digits) were factored with CADO-NFS (current master)
+  on a 24-thread workbench, 59-162 s each (`count5/leftovers/cado_left/factors.txt`); every factor proved prime and
+  every product checked with PARI. Note for next time: the c90 parameter file pins `server.port = 8001`; on a machine
+  where 8001 is taken, pass `server.port=18001` straight after N (`cado-nfs.py N server.port=18001 -t T ...`).
+  `--parameters FILE` with a local copy did not work (no local clients were started).
+- `count5/leftovers/after_cado/`: fac.json with the 17 factorisations, assemble.py -> 45 fully factored, 0 hard;
+  sixway.py --all (`sixway_all.out`): **11 five-ways exactly 5, 34 four-ways exactly 4**, every listed representation
+  found, no upgrade (the 28 counted on 21 Nov re-checked as well).
+- **Totals: five-ways 3,171 of 3,171 exactly 5; four-ways 3,576 exactly 4; uncounted only the 901 four-ways of
+  301-320 digits. No six-way.**
+- Re-checked 5 Dec (main session): all 17 CADO factorisations (products equal, every factor `isprime`) and a rerun of
+  sixway.py on the 45 (output identical to `sixway_all.out`). Both lists now marked: five_ways_all 3,171 exact,
+  four_ways_generated 3,576 exact + 901 uncounted.
