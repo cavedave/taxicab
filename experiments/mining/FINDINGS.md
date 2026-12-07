@@ -2988,3 +2988,11 @@ from the generator. 7,648 numbers up to 320 digits, 234,288 chords, 21,632 lines
   representation sets; no four_ways_generated number is in the catalogue (all are > 2.5e23 by far). No generated number
   <= 2.5e23 is missing from the catalogue. Union of the three: 30,130 numbers = 26,058 exactly 4 (22,482 catalogue +
   3,576 generated) + 3,171 exactly 5 + 901 >= 4 uncounted.
+- **Factorisation certificates (7 Dec):** every counted number (29,229: catalogue 22,681, five-ways 3,171, four-ways
+  3,576) has its full prime factorisation in `zenodo/factorisations.txt` (zenodo/factor_lists.py: gcd basis of n, the
+  s, t = n/s and line E's, then PARI; 336 hard composites of 60-100 digits by CADO-NFS on worf, `zenodo/worf/`).
+  `zenodo/verify_counts.py` (factors proved prime by PARI isprime, exact recount by Theorem 5, mitm above 26 split
+  primes) passes on all three lists: every k confirmed, every listed representation found (11 s + 53 min + 58 min).
+  CADO note: some c90 numbers fail at lingen ("nlucky=0") with the default polynomial every time; another
+  polyselect range (tasks.polyselect.admin=30000 admax=50000, then 60000-90000) works; run.sh now retries that way.
+  Composites sent to CADO must have small primes removed first.
